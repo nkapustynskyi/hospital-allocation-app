@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page(#{page.register}, ~{::section}, null)}">
+<section>
+    <h1 th:text="#{page.register}"></h1>
+    <form th:action="@{/register}" th:object="${patientForm}" method="post" novalidate data-registration>
+    <p class="error" role="alert" th:each="error : ${#fields.globalErrors()}" th:text="${error}"></p>
+    <div class="field">
+        <label for="login" th:text="#{field.login}"></label>
+        <input type="text" th:field="*{login}" required minlength="3" maxlength="50"
+               th:attr="data-required=#{NotBlank.patientForm.login}"
+               th:data-length="#{Size.patientForm.login}" aria-describedby="login-client">
+        <p class="error" id="login-client" aria-live="polite" hidden></p>
+        <p class="error" th:if="${#fields.hasErrors('login')}" th:errors="*{login}"></p>
+    </div>
+    <div class="field">
+        <label for="firstName" th:text="#{field.firstName}"></label>
+        <input type="text" th:field="*{firstName}" required
+               th:attr="data-required=#{NotBlank.patientForm.firstName}"
+               aria-describedby="firstName-client">
+        <p class="error" id="firstName-client" aria-live="polite" hidden></p>
+        <p class="error" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></p>
+    </div>
+    <div class="field">
+        <label for="lastName" th:text="#{field.lastName}"></label>
+        <input type="text" th:field="*{lastName}" required
+               th:attr="data-required=#{NotBlank.patientForm.lastName}"
+               aria-describedby="lastName-client">
+        <p class="error" id="lastName-client" aria-live="polite" hidden></p>
+        <p class="error" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></p>
+    </div>
+        <button type="submit" th:text="#{action.register}"></button>
+    </form>
+</section>
+</html>

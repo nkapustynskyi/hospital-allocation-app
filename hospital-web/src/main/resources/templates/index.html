@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page(#{nav.home}, ~{::section}, null)}">
+<section>
+    <h1 th:text="#{nav.home}"></h1>
+    <p th:text="#{app.intro}"></p>
+    <p class="success" role="status" th:if="${successMessage != null}" th:text="#{${successMessage}}"></p>
+</section>
+</html>

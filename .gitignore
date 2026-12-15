@@ -1,0 +1,10 @@
+
+.idea/
+target/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.jks
+firebase-credentials.json

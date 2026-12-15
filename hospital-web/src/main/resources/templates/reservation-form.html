@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page(#{page.new}, ~{::section}, #{page.reservations})}">
+<section>
+    <h1 th:text="#{page.new}"></h1>
+    <p class="error" role="alert" th:if="${selectionError}" th:text="#{reservation.options.failed}"></p>
+    <form th:action="@{/reservations/new}" th:object="${reservationForm}" method="post" novalidate>
+    <p class="error" role="alert" th:each="error : ${#fields.globalErrors()}" th:text="${error}"></p>
+        <div class="field">
+            <label for="patientId" th:text="#{field.patient}"></label>
+            <select th:field="*{patientId}" required>
+                <option value="" th:text="#{field.patient.choose}"></option>
+                <option th:each="patient : ${patients}" th:value="${patient.id()}" th:text="${patient.login()}"></option>
+            </select>
+            <p class="error" th:if="${#fields.hasErrors('patientId')}" th:errors="*{patientId}"></p>
+            <p th:if="${selectionError == null and #lists.isEmpty(patients)}" th:text="#{reservation.patients.empty}"></p>
+        </div>
+        <div class="field">
+            <label for="equipmentId" th:text="#{field.equipment}"></label>
+            <select th:field="*{equipmentId}" required>
+                <option value="" th:text="#{field.equipment.choose}"></option>
+                <option th:each="item : ${equipment}" th:value="${item.id()}" th:text="${item.name()}"></option>
+            </select>
+            <p class="error" th:if="${#fields.hasErrors('equipmentId')}" th:errors="*{equipmentId}"></p>
+            <p th:if="${selectionError == null and #lists.isEmpty(equipment)}" th:text="#{reservation.equipment.empty}"></p>
+        </div>
+        <div class="field">
+            <label for="startTime" th:text="#{field.start}"></label>
+            <input type="datetime-local" th:field="*{startTime}" aria-describedby="start-hint">
+            <p id="start-hint" th:text="#{reservation.start.hint}"></p>
+            <p class="error" th:if="${#fields.hasErrors('startTime')}" th:errors="*{startTime}"></p>
+        </div>
+        <button type="submit" th:text="#{action.create}"
+                th:disabled="${selectionError != null or #lists.isEmpty(patients) or #lists.isEmpty(equipment)}"></button>
+    </form>
+</section>
+</html>

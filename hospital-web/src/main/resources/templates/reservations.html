@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page(#{page.reservations}, ~{::section}, null)}">
+<section>
+    <h1 th:text="#{page.reservations}"></h1>
+    <p class="success" role="status" th:if="${successMessage != null}" th:text="#{${successMessage}}"></p>
+    <p class="error" role="alert" th:if="${errorMessage != null}" th:text="#{${errorMessage}}"></p>
+
+    <form th:action="@{/reservations}" method="get" id="reservation-filter"
+          th:data-results-url="@{/reservations/results}">
+        <label for="login-filter" th:text="#{filter.label}"></label>
+        <input type="search" id="login-filter" name="login" th:value="${login}">
+        <button type="submit" th:text="#{filter.submit}"></button>
+    </form>
+    <p class="error" id="filter-error" role="alert" hidden th:text="#{reservation.load.failed}"></p>
+    <div id="reservation-results" aria-live="polite">
+        <div class="table-wrap" th:fragment="results">
+            <p class="error" th:if="${loadError}" th:text="#{reservation.load.failed}"></p>
+            <p th:if="${loadError == null and #lists.isEmpty(reservations)}" th:text="#{reservation.empty}"></p>
+            <table th:if="${loadError == null and not #lists.isEmpty(reservations)}">
+                <thead>
+                <tr>
+                    <th scope="col" th:text="#{field.patient}"></th>
+                    <th scope="col" th:text="#{field.equipment}"></th>
+                    <th scope="col" th:text="#{field.start}"></th>
+                    <th scope="col" th:text="#{field.end}"></th>
+                    <th scope="col" th:text="#{field.status}"></th>
+                    <th scope="col" th:text="#{field.actions}"></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="reservation : ${reservations}">
+                    <td th:text="${reservation.patient().login()}"></td>
+                    <td th:text="${reservation.equipment().name()}"></td>
+                    <td th:text="${#temporals.format(reservation.startTime(), 'yyyy-MM-dd HH:mm')}"></td>
+                    <td th:text="${reservation.endTime() == null ? '—' : #temporals.format(reservation.endTime(), 'yyyy-MM-dd HH:mm')}"></td>
+                    <td th:text="${reservation.endTime() == null} ? #{status.open} : #{status.ended}"></td>
+                    <td>
+                        <div class="actions" th:if="${reservation.endTime() == null}">
+                            <form th:action="@{/reservations/{id}/end(id=${reservation.id()})}" method="post"
+                                  th:data-confirm="#{confirm.end}">
+                                <button type="submit" th:text="#{action.end}"></button>
+                            </form>
+                            <form th:action="@{/reservations/{id}/delete(id=${reservation.id()})}" method="post"
+                                  th:data-confirm="#{confirm.delete}">
+                                <button class="danger" type="submit" th:text="#{action.delete}"></button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:fragment="page(title, content, parent)"
+      th:lang="${#locale.language}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title}"></title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <script defer th:src="@{/js/app.js}"></script>
+</head>
+<body>
+<header>
+    <strong th:text="#{app.title}"></strong>
+    <nav class="breadcrumbs" th:aria-label="#{nav.breadcrumbs}">
+        <a th:href="@{/}" th:text="#{nav.home}"></a>
+        <th:block th:if="${parent != null}">
+            <span aria-hidden="true">/</span>
+            <a th:href="@{/reservations}" th:text="${parent}"></a>
+        </th:block>
+        <th:block th:if="${title != #messages.msg('nav.home')}">
+            <span aria-hidden="true">/</span>
+            <span aria-current="page" th:text="${title}"></span>
+        </th:block>
+    </nav>
+</header>
+<div class="page">
+    <aside>
+        <nav th:aria-label="#{nav.menu}">
+            <a th:href="@{/}" th:text="#{nav.home}"></a>
+            <a th:href="@{/register}" th:text="#{page.register}"></a>
+            <a th:href="@{/reservations}" th:text="#{page.reservations}"></a>
+            <a th:href="@{/reservations/new}" th:text="#{page.new}"></a>
+        </nav>
+    </aside>
+    <main>
+        <th:block th:replace="${content}"></th:block>
+    </main>
+</div>
+<footer th:text="#{app.footer}"></footer>
+</body>
+</html>
